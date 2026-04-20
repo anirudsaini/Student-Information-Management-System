@@ -1,0 +1,608 @@
+/* =========================================================
+   SIMS Classic Blue Academic Theme
+   Overrides sb-admin styles with a professional institutional look
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Source+Sans+3:wght@300;400;600;700&display=swap');
+
+/* ---- CSS Variables ---- */
+:root {
+    --blue-dark:    #0d2f5e;
+    --blue-mid:     #1a4a8a;
+    --blue-accent:  #2563c0;
+    --blue-light:   #dbeafe;
+    --blue-xlight:  #eff6ff;
+    --gold:         #c8a84b;
+    --gold-light:   #f5e9c4;
+    --sidebar-w:    230px;
+    --topnav-h:     58px;
+    --text-dark:    #1c2b3a;
+    --text-muted:   #5a7089;
+    --border:       #c7d9ef;
+    --white:        #ffffff;
+    --shadow-sm:    0 2px 6px rgba(13,47,94,.10);
+    --shadow-md:    0 4px 16px rgba(13,47,94,.14);
+    --radius:       6px;
+    --pass-green:   #1a7340;
+    --pass-bg:      #d4f0df;
+    --fail-red:     #9b1c1c;
+    --fail-bg:      #fde8e8;
+}
+
+/* ---- Base ---- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 15px;
+    color: var(--text-dark);
+    background: var(--blue-xlight);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Merriweather', serif;
+    color: var(--blue-dark);
+}
+
+a { color: var(--blue-accent); }
+a:hover { color: var(--blue-mid); text-decoration: none; }
+
+/* =========================================================
+   TOP NAVBAR
+   ========================================================= */
+.sb-topnav {
+    background: var(--blue-dark) !important;
+    height: var(--topnav-h);
+    border-bottom: 3px solid var(--gold);
+    box-shadow: 0 2px 8px rgba(13,47,94,.25);
+    padding: 0 1rem;
+    z-index: 1040;
+}
+
+.sb-topnav .navbar-brand {
+    font-family: 'Merriweather', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--gold) !important;
+    letter-spacing: 0.04em;
+    padding: 0 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.sb-topnav .navbar-brand::before {
+    content: '🎓';
+    font-size: 1.2rem;
+}
+
+.sb-topnav .btn-link {
+    color: rgba(255,255,255,0.75) !important;
+    font-size: 1.1rem;
+}
+.sb-topnav .btn-link:hover { color: var(--gold) !important; }
+
+.sb-topnav .nav-link {
+    color: rgba(255,255,255,0.82) !important;
+    font-size: 0.93rem;
+}
+.sb-topnav .nav-link:hover { color: var(--gold) !important; }
+
+.sb-topnav .dropdown-menu {
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+    border-radius: var(--radius);
+    min-width: 160px;
+}
+.sb-topnav .dropdown-item:hover {
+    background: var(--blue-light);
+    color: var(--blue-dark);
+}
+
+/* =========================================================
+   SIDEBAR
+   ========================================================= */
+#layoutSidenav_nav {
+    width: var(--sidebar-w);
+}
+
+.sb-sidenav {
+    background: linear-gradient(180deg, var(--blue-dark) 0%, var(--blue-mid) 100%) !important;
+    border-right: none !important;
+    box-shadow: 2px 0 12px rgba(13,47,94,.18);
+}
+
+/* Override sb-sidenav-light which makes it pale */
+.sb-sidenav.sb-sidenav-light {
+    background: linear-gradient(180deg, var(--blue-dark) 0%, var(--blue-mid) 100%) !important;
+}
+
+.sb-sidenav-menu-heading {
+    color: var(--gold) !important;
+    font-family: 'Merriweather', serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 1.1rem 1rem 0.35rem;
+    opacity: 1 !important;
+}
+
+.sb-sidenav .nav-link {
+    color: rgba(255,255,255,0.80) !important;
+    font-size: 0.88rem;
+    padding: 0.55rem 1rem;
+    border-radius: 0;
+    transition: background .15s, color .15s;
+    display: flex;
+    align-items: center;
+}
+.sb-sidenav .nav-link:hover,
+.sb-sidenav .nav-link.active {
+    background: rgba(255,255,255,0.10) !important;
+    color: #fff !important;
+    border-left: 3px solid var(--gold);
+    padding-left: calc(1rem - 3px);
+}
+
+.sb-nav-link-icon {
+    width: 22px;
+    margin-right: 0.6rem;
+    text-align: center;
+    color: var(--gold);
+    flex-shrink: 0;
+}
+
+.sb-sidenav-menu-nested {
+    background: rgba(0,0,0,0.15);
+}
+.sb-sidenav-menu-nested .nav-link {
+    font-size: 0.83rem;
+    padding-left: 2.5rem !important;
+    color: rgba(255,255,255,0.70) !important;
+}
+.sb-sidenav-menu-nested .nav-link:hover {
+    color: #fff !important;
+    background: rgba(255,255,255,0.08) !important;
+    border-left: 3px solid var(--gold);
+    padding-left: calc(2.5rem - 3px) !important;
+}
+
+.sb-sidenav-collapse-arrow {
+    margin-left: auto;
+    color: rgba(255,255,255,0.45);
+}
+
+/* Sidebar footer */
+.sb-sidenav-footer {
+    background: rgba(0,0,0,0.2) !important;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.65) !important;
+    font-size: 0.82rem;
+    padding: 0.75rem 1rem;
+}
+.sb-sidenav-footer .small {
+    color: var(--gold) !important;
+    font-size: 0.70rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+/* =========================================================
+   MAIN CONTENT
+   ========================================================= */
+#layoutSidenav_content {
+    background: var(--blue-xlight);
+    padding-top: var(--topnav-h);
+    min-height: 100vh;
+}
+
+main {
+    padding: 1.5rem 1.75rem;
+}
+
+/* ---- Breadcrumb ---- */
+.breadcrumb {
+    background: transparent;
+    padding: 0.5rem 0;
+    margin-bottom: 1.2rem !important;
+    font-size: 0.83rem;
+}
+.breadcrumb-item + .breadcrumb-item::before {
+    content: '›';
+    color: var(--text-muted);
+}
+.breadcrumb-item a { color: var(--blue-accent); }
+.breadcrumb-item.active { color: var(--text-muted); font-weight: 600; }
+
+/* =========================================================
+   CARDS
+   ========================================================= */
+.card {
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius) !important;
+    box-shadow: var(--shadow-sm);
+    background: var(--white);
+}
+.card-header {
+    background: var(--blue-dark) !important;
+    color: var(--white) !important;
+    border-bottom: 2px solid var(--gold) !important;
+    padding: 0.75rem 1.1rem;
+    font-family: 'Merriweather', serif;
+    font-size: 0.93rem;
+    border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0 !important;
+}
+.card-header h4, .card-header h5, .card-header h6 {
+    color: var(--white) !important;
+    margin: 0;
+    font-size: inherit;
+}
+.card-header i {
+    color: var(--gold);
+    margin-right: 0.45rem;
+}
+
+/* Stat cards (dashboard) */
+.card.bg-primary { background: var(--blue-mid) !important; border-color: var(--blue-mid) !important; }
+.card.bg-success { background: #1a6e42 !important; border-color: #1a6e42 !important; }
+.card.bg-primary .card-footer,
+.card.bg-success .card-footer {
+    background: rgba(0,0,0,0.15) !important;
+    border-top: 1px solid rgba(255,255,255,0.15) !important;
+}
+.card.bg-primary .card-body h4,
+.card.bg-success .card-body h4 {
+    color: rgba(255,255,255,0.85) !important;
+    font-size: 0.9rem;
+    margin: 0;
+    font-family: 'Source Sans 3', sans-serif;
+}
+.card.bg-primary .display-4,
+.card.bg-success .display-4 {
+    color: #fff !important;
+    font-weight: 700;
+    font-size: 2.4rem;
+}
+
+/* =========================================================
+   TABLES
+   ========================================================= */
+.table {
+    font-size: 0.88rem;
+    color: var(--text-dark);
+}
+.table thead th {
+    background: var(--blue-mid) !important;
+    color: var(--white) !important;
+    border-bottom: 2px solid var(--gold) !important;
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 700;
+    font-size: 0.82rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    padding: 0.65rem 0.75rem;
+    vertical-align: middle;
+}
+.table tbody tr:hover { background: var(--blue-xlight); }
+.table-striped tbody tr:nth-of-type(odd) { background: var(--blue-xlight); }
+.table-striped tbody tr:nth-of-type(even) { background: #fff; }
+.table td, .table th { vertical-align: middle; border-color: var(--border) !important; }
+.table tfoot th {
+    background: var(--blue-light) !important;
+    color: var(--blue-dark) !important;
+    font-weight: 700;
+    border-top: 2px solid var(--blue-accent) !important;
+}
+.table-bordered { border-color: var(--border) !important; }
+
+/* Pass / Fail cell override */
+td[style*="#51f542"], th[style*="#51f542"] {
+    background-color: var(--pass-bg) !important;
+    color: var(--pass-green) !important;
+    font-weight: 700;
+}
+td[style*="#f54242"], th[style*="#f54242"] {
+    background-color: var(--fail-bg) !important;
+    color: var(--fail-red) !important;
+    font-weight: 700;
+}
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+.btn-primary {
+    background: var(--blue-accent) !important;
+    border-color: var(--blue-accent) !important;
+    font-weight: 600;
+}
+.btn-primary:hover, .btn-primary:focus {
+    background: var(--blue-mid) !important;
+    border-color: var(--blue-mid) !important;
+}
+.btn-success {
+    background: #1a7340 !important;
+    border-color: #1a7340 !important;
+    font-weight: 600;
+}
+.btn-success:hover { background: #145a32 !important; border-color: #145a32 !important; }
+.btn-outline-success {
+    color: #1a7340 !important;
+    border-color: #1a7340 !important;
+    font-weight: 600;
+}
+.btn-outline-success:hover {
+    background: #1a7340 !important;
+    color: #fff !important;
+}
+.btn-outline-danger {
+    color: #9b1c1c !important;
+    border-color: #9b1c1c !important;
+}
+.btn-outline-danger:hover { background: #9b1c1c !important; color: #fff !important; }
+.btn-danger { background: #c53030 !important; border-color: #c53030 !important; }
+
+/* =========================================================
+   FORMS & INPUTS
+   ========================================================= */
+.form-control {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+    padding: 0.45rem 0.75rem;
+    transition: border-color .2s, box-shadow .2s;
+}
+.form-control:focus {
+    border-color: var(--blue-accent);
+    box-shadow: 0 0 0 3px rgba(37,99,192,0.15);
+    outline: none;
+}
+label {
+    font-weight: 600;
+    font-size: 0.87rem;
+    color: var(--blue-dark);
+    margin-bottom: 0.3rem;
+}
+
+/* =========================================================
+   TABS (nav-tabs and nav-pills)
+   ========================================================= */
+.nav-tabs .nav-link {
+    color: var(--blue-mid);
+    border-radius: var(--radius) var(--radius) 0 0;
+    font-size: 0.87rem;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+}
+.nav-tabs .nav-link.active {
+    background: var(--blue-mid) !important;
+    color: #fff !important;
+    border-color: var(--blue-mid) !important;
+}
+.nav-pills .nav-link {
+    color: var(--blue-mid);
+    border-radius: var(--radius);
+    font-size: 0.87rem;
+    font-weight: 600;
+    padding: 0.45rem 1rem;
+}
+.nav-pills .nav-link.active {
+    background: var(--blue-accent) !important;
+    color: #fff !important;
+}
+
+/* =========================================================
+   ACCORDION / NOTICE BOARD
+   ========================================================= */
+.accordion .card {
+    margin-bottom: 0.4rem;
+    border-radius: var(--radius) !important;
+}
+.accordion .card-header {
+    background: var(--blue-light) !important;
+    border-bottom: 1px solid var(--border) !important;
+    padding: 0 !important;
+    color: var(--blue-dark) !important;
+}
+.accordion .card-header h3,
+.accordion .card-header h4 {
+    color: var(--blue-dark) !important;
+    font-size: 0.95rem;
+    margin: 0;
+}
+.accordion .card-header .btn {
+    color: var(--blue-dark) !important;
+    font-weight: 600;
+    text-decoration: none;
+    width: 100%;
+    text-align: left;
+    padding: 0.7rem 1rem;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+.accordion .card-header .btn:hover { background: var(--blue-light) !important; }
+
+/* =========================================================
+   ALERTS
+   ========================================================= */
+.alert-success {
+    background: var(--pass-bg) !important;
+    border-color: #6fcf97 !important;
+    color: var(--pass-green) !important;
+}
+.alert-danger {
+    background: var(--fail-bg) !important;
+    border-color: #fc8181 !important;
+    color: var(--fail-red) !important;
+}
+
+/* =========================================================
+   LANDING PAGE (index.php)
+   ========================================================= */
+body.landing-page {
+    background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-mid) 60%, #2563c0 100%);
+    min-height: 100vh;
+    font-family: 'Source Sans 3', sans-serif;
+}
+
+.landing-wrapper {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2.5rem 1rem 3rem;
+}
+
+.landing-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    padding: 1.5rem 1rem 1rem;
+}
+.landing-header .crest {
+    font-size: 3.5rem;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+.landing-header h1 {
+    font-family: 'Merriweather', serif;
+    color: #fff;
+    font-size: 1.9rem;
+    font-weight: 700;
+    margin: 0 0 0.35rem;
+}
+.landing-header p {
+    color: var(--gold-light);
+    font-size: 0.95rem;
+    margin: 0;
+    letter-spacing: 0.04em;
+}
+.landing-divider {
+    width: 60px;
+    height: 3px;
+    background: var(--gold);
+    margin: 0.85rem auto 0;
+    border-radius: 2px;
+}
+
+/* Portal cards */
+.portal-row {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.portal-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 10px;
+    padding: 2rem 1.5rem 1.5rem;
+    width: 340px;
+    backdrop-filter: blur(6px);
+    transition: transform .2s, box-shadow .2s;
+    text-align: center;
+}
+.portal-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0,0,0,.3);
+}
+
+.portal-card .portal-icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 0.6rem;
+}
+.portal-card h2 {
+    color: #fff;
+    font-family: 'Merriweather', serif;
+    font-size: 1.35rem;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 0.6rem;
+}
+.portal-card img {
+    border-radius: 8px;
+    margin-bottom: 1.2rem;
+    border: 2px solid rgba(255,255,255,0.15);
+    width: 100%;
+    max-height: 180px;
+    object-fit: cover;
+}
+
+.portal-btn-row {
+    display: flex;
+    gap: 0.75rem;
+}
+.portal-btn-row .btn {
+    flex: 1;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    border-radius: 5px;
+    padding: 0.6rem 0;
+}
+.portal-btn-login {
+    background: var(--gold) !important;
+    border-color: var(--gold) !important;
+    color: var(--blue-dark) !important;
+}
+.portal-btn-login:hover { background: #b8942a !important; border-color: #b8942a !important; }
+.portal-btn-signup {
+    background: transparent !important;
+    border: 2px solid rgba(255,255,255,0.6) !important;
+    color: #fff !important;
+}
+.portal-btn-signup:hover { border-color: #fff !important; background: rgba(255,255,255,0.1) !important; }
+
+/* Modal overrides */
+.modal-content { border-radius: var(--radius); border: none; overflow: hidden; }
+.modal-header {
+    background: var(--blue-dark);
+    color: #fff;
+    border-bottom: 2px solid var(--gold);
+    padding: 0.9rem 1.2rem;
+}
+.modal-title { font-family: 'Merriweather', serif; color: #fff !important; font-size: 1rem; }
+.modal-header .close { color: rgba(255,255,255,.7); opacity: 1; }
+.modal-header .close:hover { color: #fff; }
+.modal-body { padding: 1.5rem 1.5rem 0.5rem; }
+.modal-body h4 { font-size: 0.87rem; color: var(--blue-dark); font-family: 'Source Sans 3', sans-serif; font-weight: 700; margin-bottom: 0.3rem; }
+.modal-footer { border-top: 1px solid var(--border); padding: 0.75rem 1.2rem; }
+
+/* =========================================================
+   PAGE TITLE STRIP
+   ========================================================= */
+.page-title-strip {
+    background: var(--white);
+    border-left: 4px solid var(--blue-accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 0.55rem 1rem;
+    margin-bottom: 1.2rem;
+    box-shadow: var(--shadow-sm);
+}
+.page-title-strip h5 { margin: 0; font-size: 1rem; color: var(--blue-dark); }
+
+/* =========================================================
+   FOOTER WATERMARK
+   ========================================================= */
+.sims-footer {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    padding: 1.5rem 0 1rem;
+    border-top: 1px solid var(--border);
+    margin-top: 2rem;
+}
+
+/* =========================================================
+   RESPONSIVE HELPERS
+   ========================================================= */
+@media (max-width: 768px) {
+    main { padding: 1rem; }
+    .portal-card { width: 100%; }
+    .portal-row { gap: 1rem; }
+}
+
+/* =========================================================
+   UTILITY: fix sb-admin layout top padding on content
+   ========================================================= */
+.sb-nav-fixed #layoutSidenav_content {
+    padding-top: var(--topnav-h) !important;
+}
